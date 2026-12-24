@@ -1,12 +1,14 @@
 --- a/helpdesk/hooks.py
 +++ b/helpdesk/hooks.py
-@@ -29,19 +29,18 @@
+@@ -30,6 +30,7 @@
  after_migrate = [
      "helpdesk.search.build_index_in_background",
      "helpdesk.search.download_corpus",
 +    "helpdesk.ticket_search.build_index_in_background",
+     "helpdesk.integrations.whatsapp.setup.setup_whatsapp",
  ]
- 
+ after_app_install = "helpdesk.integrations.whatsapp.setup.setup_whatsapp"
+@@ -41,14 +42,12 @@
  # Full Text Search
  # ------------------
  
@@ -22,8 +24,8 @@
      ],
      "daily": [
          "helpdesk.helpdesk.doctype.hd_ticket.hd_ticket.close_tickets_after_n_days"
-@@ -131,6 +130,11 @@
- update_website_context = "helpdesk.helpdesk.hooks.studio_app.update_website_context"
+@@ -141,6 +140,11 @@
+ )
  
  doc_events = {
 +    "*": {
@@ -34,8 +36,7 @@
      "Assignment Rule": {
          "on_trash": "helpdesk.extends.assignment_rule.on_assignment_rule_trash",
          "validate": "helpdesk.extends.assignment_rule.on_assignment_rule_validate",
-@@ -203,7 +207,7 @@
- }
+@@ -243,6 +247,6 @@
  
  # The article search index; frappe.clear_cache() would otherwise empty it until the next rebuild
 -persistent_cache_keys = ["search_doc:*", "search_doc_sections:*"]
